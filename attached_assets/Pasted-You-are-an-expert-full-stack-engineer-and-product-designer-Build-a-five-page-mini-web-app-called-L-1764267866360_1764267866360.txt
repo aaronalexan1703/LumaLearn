@@ -1,0 +1,263 @@
+You are an expert full-stack engineer and product designer.
+Build a five-page mini web app called LumaLearn – Emotional Intelligence Check-In using this stack and setup:
+• Framework: Next.js 14 (App Router)
+• Language: TypeScript
+• Styling: Tailwind CSS
+• State: local React state only for this MVP
+• Backend: no external database in this version, keep all quiz and mood data in memory but structure the code so it can later be wired to Supabase
+• Deployment target: Vercel
+• Repository: project structured so it can be pushed to GitHub
+• Coding style: clean, modular, well-commented code that will later be edited inside Google AI Studio
+Two assets will be provided and must be used:
+The official LumaLearn logo (image file, name can be lumalearn-logo.png).
+A single audio file named “Why You Feel Safer Alone” (for the listening module on page 4).
+The whole experience must feel like an Apple.com experience: calm, minimal, premium, very polished.
+• Large, clean typography
+• Lots of white space
+• Soft gradients
+• Smooth, high-quality animations and transitions
+• No clutter, no cheap effects
+The product should also feel slightly gamified:
+• Clear step indicator such as “Step 1 of 5”
+• Slim progress bar at the top of the card that fills from 0 to 100 percent
+• Micro-interactions on hover and tap
+Make sure the UI and UX are as good as you can make them.
+GLOBAL DESIGN AND LAYOUT
+Use a shared layout component for all pages with these rules:
+Background
+• Full viewport height.
+• Soft gradient, for example from very light lilac #F4E7FF at the top to almost white #F7F3FF at the bottom.
+• Content centered horizontally and vertically.
+Main card container
+• White background.
+• Rounded corners rounded-3xl.
+• Soft shadow shadow-xl with a blurred, subtle look.
+• Constrained width max-w-lg on desktop.
+• On mobile, use full width with padding such as w-full px-4.
+• The card should feel like a floating Apple product panel.
+Accent color and typography
+• Main accent color: a rich purple similar to #7C3AED.
+• Use system font stack but style headings and body to look like Apple:
+– Page titles: large, bold, tight tracking (for example text-3xl md:text-4xl font-semibold tracking-tight).
+– Body text: soft gray, good line height (for example text-slate-600 leading-relaxed).
+Buttons
+• Primary buttons:
+– Full width on mobile, comfortable width on desktop.
+– Purple background, white text.
+– Rounded full rounded-full.
+– Slight scale up on hover, quick but smooth transition.
+– Clear focus ring for accessibility.
+Branding
+• The LumaLearn logo appears in the top center of the layout on every page, inside a subtle, transparent pill or just alone with enough spacing.
+• On the landing page, the logo is larger and acts as a visual hero element together with the headline.
+Animations
+• When a page loads, the card should fade in and move up slightly (small translate-y).
+• Hover on buttons: small scale up and shadow change.
+• When going to the next step, the card content should cross-fade or slide smoothly, not a jarring jump.
+• On the final page after the user submits the last mood, show a subtle confetti or glow animation behind the card, respecting the minimal, premium Apple feeling (no cheap cartoon confetti).
+Responsiveness
+• The site must be fully responsive.
+• There must be no horizontal scrolling at any viewport width. The user should only scroll vertically.
+• Text and buttons should not overflow on small mobile devices.
+• Test typical breakpoints: mobile (iPhone width), tablet, and desktop.
+ROUTING AND STRUCTURE (APP ROUTER)
+Use the following file structure:
+• app/layout.tsx
+Global layout with gradient background, logo at the top, and a centered main container. Include any shared fonts and meta tags.
+• app/page.tsx
+Page 1: Landing page.
+• app/signup/page.tsx
+Page 2: Sign up / sign in page.
+• app/quiz/page.tsx
+Page 3: Quiz plus “How are you feeling now?” mood selector.
+• app/listen/page.tsx
+Page 4: Listening module with the audio “Why You Feel Safer Alone”.
+• app/checkin/page.tsx
+Page 5: Post-listening mood check using a Likert scale and buttons “I feel better” and “I feel the same”.
+Create reusable components in components/:
+• Card.tsx – main white container used on all pages.
+• PrimaryButton.tsx – standard primary button.
+• SecondaryButton.tsx – outline or subtle button where needed.
+• ProgressBar.tsx – thin bar showing progress from step 1 to 5.
+• StepHeader.tsx – small component that shows “Step X of 5” and the page subtitle.
+• MoodPill.tsx – small pill buttons for mood selection.
+Use a simple global state (React context or a single top-level provider) to track:
+• Current step
+• Quiz answers
+• Pre-listening mood value
+• Post-listening mood value
+• Simple computed EQ score
+PAGE BY PAGE BEHAVIOR AND COPY
+PAGE 1 – LANDING PAGE
+Route: app/page.tsx
+Goal: make the user curious and push them to start the test.
+Design:
+• Use the logo at the top.
+• Center a hero card with:
+– Small eyebrow text: “LumaLearn check-in”
+– Main headline: “Let’s find out how emotionally intelligent you are.”
+– Subtext: a single short line such as “Take a quick 7-question check-in. It is anonymous and takes under 3 minutes.”
+– One primary button: “Take the free test”.
+• Under the fold, show three very small, simple bullet points with icons, like:
+– “No signup needed until results.”
+– “Designed by mental health educators.”
+– “Built to help you understand your emotional patterns.”
+Behavior:
+• Clicking “Take the free test” takes the user to /signup.
+• Progress bar shows “Step 1 of 5” at maybe 0 or 10 percent filled.
+PAGE 2 – SIGN UP / SIGN IN
+Route: app/signup/page.tsx
+Goal: collect simple user info before the quiz.
+Design:
+• Use same card layout.
+• Step header: “Step 2 of 5” with subtitle “Create your check-in profile.”
+• Title: “Sign in to continue.”
+• Two tabs or toggles for “Sign up” and “Sign in” inside the same card.
+• Keep fields minimal for this MVP:
+– For sign up: Name, Email, Password.
+– For sign in: Email, Password.
+• Make form spacing, labels, and inputs look clean and Apple-like: rounded inputs, subtle borders, clear focus state.
+Behavior:
+• You do not need real authentication logic; simulate success.
+• On submit, prevent default and store the name and email in local state.
+• After “sign up” or “sign in”, automatically navigate to /quiz.
+• Progress bar: “Step 2 of 5” around 25 percent filled.
+PAGE 3 – QUIZ + “HOW ARE YOU FEELING NOW?”
+Route: app/quiz/page.tsx
+Goal: run a 7-question EQ quiz and record the user’s current mood before the listening module.
+Layout:
+• Step header: “Step 3 of 5” with subtitle “Answer honestly. This is for your growth.”
+• A progress indicator inside the card that shows “Question X of 7” as the user moves through questions.
+• Only one question visible at a time, with a “Next” button.
+• Under the questions, a separate section for “Right now, how are you feeling?” with mood selector.
+Quiz content:
+Use exactly these seven questions and answer choices. Each question is single-choice. Order answers from least emotionally skilled to most emotionally skilled.
+When you feel overwhelmed, what do you usually do?
+• React impulsively
+• Avoid the situation
+• Shut down emotionally
+• Pause to breathe and think
+• Ask for support if you need it
+When someone gives you negative feedback, what is your first inner reaction?
+• I feel attacked and want to defend myself
+• I replay it in my head and feel worse and worse
+• I ignore it and pretend it doesn’t matter
+• I ask questions to understand their point
+• I look for what I can learn and improve
+A close friend cancels plans last minute. What do you assume?
+• They do not really care about me
+• They are careless and disrespectful
+• Something must have come up, but I still feel annoyed
+• I wonder what might be happening for them
+• I check in and ask if they are okay
+You notice a strong emotion rising during the day. What do you usually do?
+• I push it down and keep going
+• I distract myself with my phone or work
+• I complain to someone without thinking about solutions
+• I name the emotion and try to understand where it comes from
+• I name it, reflect on it, and choose a healthy response
+In a conflict, how often do you try to see the other person’s point of view?
+• Almost never
+• Sometimes, but only after the conflict is over
+• Only if the other person insists
+• Often, even when I am upset
+• Almost always, it is my first instinct
+How do you usually repair things after you hurt someone’s feelings?
+• I wait and hope they get over it
+• I justify why I did what I did
+• I give a quick “sorry” just to move on
+• I apologize and ask how they felt
+• I apologize, take responsibility, and ask how I can do better
+How aware are you of your emotional patterns across a typical week?
+• I rarely notice them
+• I notice only when emotions are very strong
+• I notice patterns sometimes but do not track them
+• I regularly reflect on how I felt in different situations
+• I actively track or journal my emotions and triggers
+Scoring logic:
+• Assign each answer a value from 1 to 5 in the order shown.
+• At the end of the quiz, compute the average, then scale that to a score out of 100.
+• Example: average value * 20 gives a score from 20 to 100.
+• Store that score in local state so that it can be displayed later if needed.
+Current mood selector:
+Under the quiz, before moving to the next page, ask:
+Text: “Right now, what is your mood?”
+Use a row of five rounded mood pills with emoji and labels:
+😞 Very low
+😕 Low
+😐 Neutral
+🙂 Good
+😄 Very good
+The selected pill should have purple background with white text. Save this value in state as moodBefore.
+The “Next” button should be disabled until the user has answered all seven questions and selected a mood.
+On pressing Next, navigate to /listen.
+Progress bar: “Step 3 of 5” around 50 percent filled.
+PAGE 4 – LISTENING MODULE (AUDIO)
+Route: app/listen/page.tsx
+Goal: let the user listen to one audio coaching piece, “Why You Feel Safer Alone”.
+Design:
+• Step header: “Step 4 of 5” with subtitle “Take a few minutes to listen.”
+• Title: “Why You Feel Safer Alone” (this matches the audio file name).
+• Short description under the title, for example:
+“This short audio walks you through why your nervous system sometimes trusts distance more than connection. Put on your headphones and listen all the way.”
+• Show the provided LumaLearn logo faintly in the background or as a small mark to keep branding.
+Audio player:
+• Use an elegant custom player styled like Apple Music mini-player:
+– A minimal play/pause button.
+– Seek bar matching the purple accent.
+– Timer for elapsed and total time.
+• The audio source should expect an imported file like:
+import saferAlone from "@/public/audio/why-you-feel-safer-alone.mp3";
+or similar. The actual file name will be “Why You Feel Safer Alone” and will be uploaded later, so leave comments explaining where to plug it in.
+Behavior:
+• The “Continue” button should be disabled until the user has at least played the audio once for a few seconds. Implement this by enabling the button after the audio’s timeupdate event passes a small threshold such as 10 seconds.
+• On clicking “Continue”, navigate to /checkin.
+Progress bar: “Step 4 of 5” around 75 percent filled.
+PAGE 5 – POST-LISTENING MOOD CHECK
+Route: app/checkin/page.tsx
+Goal: collect the user’s mood after listening, and how they feel compared to before.
+Design:
+• Step header: “Step 5 of 5” with subtitle “Check in with yourself again.”
+• Title: “How are you feeling now?”
+• Under the title, a short line:
+“Use the scale below to rate your mood after listening.”
+Likert scale:
+• Show a five-point horizontal Likert scale with radio-style options, labeled:
+1 – Very low
+2 – Low
+3 – Neutral
+4 – Good
+5 – Very good
+Copy for the scale label: “On a scale from 1 to 5, how do you feel right now?”
+Below the Likert scale, show two pill buttons:
+• “I feel better”
+• “I feel the same”
+User can select one of them. Save post-listening mood as moodAfter and the comparison as comparison.
+Submission behavior:
+• Once both the Likert value and the comparison are selected, the “Finish check-in” primary button becomes active.
+• On click:
+– Show a final summary state in the same page without navigating away.
+– Animate a subtle confetti or glow behind the card. Use soft pastel particles or a radial glow so it still feels Apple-like.
+Summary:
+In the summary area, show:
+• A thank-you headline: “Thank you for checking in.”
+• A short text that uses the data, for example:
+– “Before listening, your mood was: [moodBefore label].”
+– “Now your mood is: [Likert label].”
+– “You reported: [comparison].”
+• If the mood improved, show a sentence such as: “Small shifts matter. You just showed your nervous system a new option.”
+• If the mood stayed the same, show a gentle line: “Even when mood does not change immediately, noticing it is the first step to change.”
+Also show the EQ quiz score as a simple line:
+“Your emotional intelligence check-in score today: [score]/100.”
+Provide a minimal secondary button: “Start again” that resets local state and sends the user back to /page (the landing page).
+Progress bar: “Step 5 of 5” at 100 percent.
+UX DETAILS AND QUALITY NOTES
+Only vertical scrolling is allowed. There must be no horizontal scrollbars at any viewport width. Use proper container widths and overflow control.
+All pages must be keyboard accessible:
+• Focus states are visible.
+• Buttons can be activated with Enter or Space.
+Code must be clearly commented to explain:
+• Where to plug in the real audio file for “Why You Feel Safer Alone”.
+• Where to plug in a real backend (for example Supabase) later to persist quiz results and moods.
+Use React hooks and small components so that future engineers can easily extend this into the full LumaLearn MVP.
+The final result should feel like a tiny, Apple-quality emotional intelligence experience with five clear steps, smooth transitions, and a satisfying, premium feeling at the end.
