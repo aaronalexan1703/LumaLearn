@@ -1,0 +1,4 @@
+interface:
+  display_name: "Startup Business Research"
+  short_description: "Research and model a conservative early-stage business"
+  default_prompt: "Research a beginner business, separate evidence from assumptions, and produce a lean model with gates, unit economics, risks, and a 90-day plan."
